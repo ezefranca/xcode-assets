@@ -408,12 +408,13 @@ It was written for pictures and for people at a terminal. This was written for e
 
 ## The family
 
-Tools of the same shape, one for each thing Xcode keeps behind its windows: a native binary, `--json` on every command, an MCP server and a skill.
+Tools of the same shape, one for each thing Xcode keeps behind its windows: a native binary, `--json` on every command, and a skill for agents.
 
 - [xcode-frameworks](https://github.com/ezefranca/xcode-frameworks) reads and sets how an Xcode project links and embeds its frameworks.
 - [xcode-permissions](https://github.com/ezefranca/xcode-permissions) reads, checks and sets the permissions an Xcode project declares.
 - [xcode-tools](https://github.com/ezefranca/xcode-tools) reaches what Xcode shows only in its windows.
 - [xcode-instruments](https://github.com/ezefranca/xcode-instruments) records Instruments traces and reads them as numbers.
+- [xcode-tests](https://github.com/ezefranca/xcode-tests) says which tests run, turns code coverage on and off, and reads what a run measured.
 
 ## License
 
