@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+      - name: Release build scans the example project
+        run: |
+          swift build -c release
+          bin="$(swift build -c release --show-bin-path)/xcode-assets"
+          "$bin" --version
+          "$bin" doctor Examples/Game
+          "$bin" scan Examples/Game
+          "$bin" scan Examples/Game --strategy all --strict --json > first.json
+          "$bin" scan Examples/Game --strategy all --strict --json > second.json
+          cmp first.json second.json
+          # The example has unused assets on purpose: the gate must say so with exit 3.
+          code=0; "$bin" check Examples/Game --strategy unused || code=$?
+          test "$code" -eq 3
+          "$bin" check Examples/Game --strategy large
+          "$bin" mcp --tools > /dev/null
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"why","arguments":{"asset":"table_retro.png","folder":"Examples/Game"}}}' \
+            | "$bin" mcp | grep -q 'old_levels.json'
+      - name: A real delete, and a project Xcode still reads
+        run: |
+          bin="$(swift build -c release --show-bin-path)/xcode-assets"
+          cp -R Examples/Game "$RUNNER_TEMP/Game"
+          "$bin" delete "$RUNNER_TEMP/Game" --strategy unused --strategy stray
+          "$bin" check "$RUNNER_TEMP/Game" --strategy unused,stray,unbundled
+          xcodebuild -list -project "$RUNNER_TEMP/Game/Game.xcodeproj"
+      - name: Formula syntax
+        run: ruby -c Formula/xcode-assets.rb

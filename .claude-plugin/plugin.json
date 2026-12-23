@@ -1,0 +1,13 @@
+{
+  "name": "xcode-assets",
+  "description": "Find unused, duplicate, missing and broken assets in an Xcode project, and delete what is unused. A skill, an agent and an MCP server over the xcode-assets command.",
+  "version": "0.1.0",
+  "author": { "name": "Ezequiel Santos" },
+  "homepage": "https://github.com/ezefranca/xcode-assets",
+  "repository": "https://github.com/ezefranca/xcode-assets",
+  "license": "MIT",
+  "keywords": ["xcode", "assets", "ios", "games", "cleanup"],
+  "mcpServers": {
+    "xcode-assets": { "command": "xcode-assets", "args": ["mcp"] }
+  }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23000" targetRuntime="iOS.CocoaTouch" initialViewController="root">
+    <scenes>
+        <scene sceneID="scene">
+            <objects>
+                <viewController id="root" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <subviews>
+                            <imageView contentMode="scaleAspectFit" image="Rack" id="rack">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="393"/>
+                            </imageView>
+                        </subviews>
+                    </view>
+                </viewController>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="Rack" width="8" height="8"/>
+    </resources>
+</document>

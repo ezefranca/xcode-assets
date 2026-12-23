@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>frames</key>
+	<dict>
+		<key>eight_ghost.png</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{16,16}}</string>
+			<key>rotated</key>
+			<false/>
+		</dict>
+		<key>eight_solid.png</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{16,16}}</string>
+			<key>rotated</key>
+			<false/>
+		</dict>
+		<key>eight_stripe.png</key>
+		<dict>
+			<key>frame</key>
+			<string>{{0,0},{16,16}}</string>
+			<key>rotated</key>
+			<false/>
+		</dict>
+	</dict>
+	<key>metadata</key>
+	<dict>
+		<key>format</key>
+		<integer>2</integer>
+		<key>size</key>
+		<string>{64,64}</string>
+		<key>textureFileName</key>
+		<string>sheet.png</string>
+	</dict>
+</dict>
+</plist>

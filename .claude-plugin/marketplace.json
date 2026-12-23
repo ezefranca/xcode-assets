@@ -1,0 +1,11 @@
+{
+  "name": "xcode-assets",
+  "owner": { "name": "Ezequiel Santos" },
+  "plugins": [
+    {
+      "name": "xcode-assets",
+      "source": "./",
+      "description": "Find unused, duplicate, missing and broken assets in an Xcode project, and delete what is unused."
+    }
+  ]
+}
