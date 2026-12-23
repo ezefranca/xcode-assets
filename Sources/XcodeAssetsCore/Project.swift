@@ -64,7 +64,8 @@ struct XcodeProject {
 
         for (_, object) in objects.sorted(by: { $0.key < $1.key }) where object["isa"] as? String == "XCBuildConfiguration" {
             for (key, value) in (object["buildSettings"] as? [String: Any] ?? [:]).sorted(by: { $0.key < $1.key }) {
-                let words = (value as? [String] ?? [value as? String ?? ""]).flatMap { $0.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init) }
+                let values: [String] = (value as? [String]) ?? [(value as? String) ?? ""]
+                let words: [String] = values.flatMap { $0.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init) }
                 for word in words where !word.isEmpty { settings.append((key, word)) }
                 if key == "ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS", words.contains("YES") { includesAllAppIcons = true }
             }
